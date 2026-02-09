@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#ff4d6d" />
+  <title>Seily 💘</title>
+  <style>
+    :root{
+      --bg1:#120014;
+      --bg2:#240024;
+      --card:#ffffff10;
+      --card2:#ffffff18;
+      --text:#fff;
+      --muted:#ffd6e0;
+      --accent:#ff4d6d;
+      --accent2:#ffb703;
+      --good:#38b000;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 20%, #3a0040 0%, transparent 55%),
+                  radial-gradient(900px 700px at 80% 30%, #56003d 0%, transparent 55%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+      -webkit-font-smoothing:antialiased;
+      touch-action: manipulation;
+    }
+    .safe{
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .wrap{
+      width:min(560px, 92vw);
+      position:relative;
+    }
+    .card{
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border:1px solid #ffffff22;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 18px 18px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position:relative;
+      overflow:hidden;
+    }
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:999px;
+      background:#ffffff14;
+      border:1px solid #ffffff24;
+      font-weight:700;
+      letter-spacing:.2px;
+      margin-bottom: 14px;
+    }
+    .badge .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: conic-gradient(from 90deg, #ff4d6d, #ffb703, #7b2cbf, #ff4d6d);
+      box-shadow:0 0 18px rgba(255,77,109,.55);
+    }
+    h1{
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height:1.08;
+    }
+    .sub{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size: 15px;
+      line-height:1.35;
+    }
+    .hero{
+      margin: 14px 0 18px;
+      border-radius: 18px;
+      border:1px solid #ffffff22;
+      background: radial-gradient(500px 220px at 20% 20%, rgba(255,77,109,.35), transparent 60%),
+                  radial-gradient(500px 220px at 80% 60%, rgba(255,183,3,.25), transparent 60%),
+                  rgba(0,0,0,.22);
+      padding: 16px 14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero .big{
+      font-size: clamp(22px, 4.4vw, 30px);
+      font-weight: 900;
+      margin:0;
+    }
+    .hero .tiny{
+      margin:8px 0 0;
+      color:#ffe3ea;
+      opacity:.95;
+      font-size: 14px;
+      line-height:1.35;
+    }
+    .btnRow{
+      display:flex;
+      gap:12px;
+      margin-top: 14px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+      position:relative;
+      height: 92px; /* para permitir que "No" se mueva dentro */
+    }
+    button{
+      border:0;
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing:.2px;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+      box-shadow: 0 14px 28px rgba(0,0,0,.25);
+    }
+    button:active{transform: scale(.98)}
+    .yes{
+      background: linear-gradient(180deg, #46e85c, #1db954);
+      color:#06240b;
+    }
+    .yes:hover{filter: brightness(1.05)}
+    .no{
+      background: linear-gradient(180deg, #ff7aa2, #ff4d6d);
+      color:#2b0010;
+      position:absolute;
+      left: 52%;
+      top: 18px;
+      transform: translateX(-50%);
+    }
+    .no:hover{filter: brightness(1.02)}
+    .footer{
+      margin-top: 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      color:#ffd6e0cc;
+      font-size: 12px;
+    }
+    .pill{
+      padding:10px 12px;
+      border-radius: 999px;
+      background:#ffffff10;
+      border:1px solid #ffffff22;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      white-space:nowrap;
+    }
+    .pill a{
+      color:#fff;
+      text-decoration:none;
+      font-weight:800;
+    }
+    .pill a:active{opacity:.8}
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 999;
+    }
+    .modal.show{display:flex}
+    .modalCard{
+      width:min(520px, 96vw);
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.08));
+      border:1px solid #ffffff28;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 18px 16px 16px;
+      position:relative;
+      overflow:hidden;
+      text-align:center;
+    }
+    .modalCard h2{
+      margin: 6px 0 8px;
+      font-size: 26px;
+      line-height:1.1;
+    }
+    .modalCard p{
+      margin: 0 0 14px;
+      color:#ffe3ea;
+      line-height:1.4;
+      font-size: 15px;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 8px;
+    }
+    .ghost{
+      background: #ffffff14;
+      border:1px solid #ffffff2a;
+      color:#fff;
+      box-shadow:none;
+    }
+    .ghost:hover{filter: brightness(1.06)}
+    canvas.confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index: 998;
+    }
+    .floaters{
+      position:absolute;
+      inset:-40px;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+      opacity:.9;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,.35));
+    }
+    .floater{
+      position:absolute;
+      font-size: 22px;
+      animation: drift linear infinite;
+      opacity:.9;
+    }
+    @keyframes drift{
+      from{ transform: translateY(110%) rotate(0deg); }
+      to{ transform: translateY(-30%) rotate(360deg); }
+    }
+    .card > *{ position:relative; z-index:1 }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:-20%;
+      background: radial-gradient(circle at 20% 30%, rgba(255,77,109,.35), transparent 40%),
+                  radial-gradient(circle at 80% 70%, rgba(255,183,3,.25), transparent 40%);
+      transform: rotate(12deg);
+      opacity:.8;
+    }
+    .hero > *{ position:relative; z-index:1 }
+    .hint{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      color:#ffe3ea;
+      opacity:.92;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+    .hint b{color:#fff}
+  </style>
+</head>
+<body>
+  <canvas class="confetti" id="confetti"></canvas>
+
+  <div class="safe">
+    <div class="wrap">
+      <div class="card" id="card">
+        <div class="floaters" id="floaters"></div>
+
+        <div class="badge"><span class="dot"></span> App de San Valentín (modo: divertido)</div>
+
+        <h1>Seily 💘</h1>
+        <p class="sub">Tengo una pregunta MUY seria… pero con vibra de meme y corazoncitos.</p>
+
+        <div class="hero">
+          <p class="big">¿Quieres ser mi San Valentín? 😳👉👈</p>
+          <p class="tiny">
+            Prometo: Metidas de pilin, besos y pisa.
+          </p>
+          <div class="hint">Tip: si aprietas <b>No</b>, tal vez… se asuste 🏃‍♂️💨</div>
+        </div>
+
+        <div class="btnRow" id="btnRow">
+          <button class="yes" id="yesBtn">Sí 💖</button>
+          <button class="no" id="noBtn" aria-label="No (difícil)">No 🙃</button>
+        </div>
+
+        <div class="footer">
+          <div class="pill">Hecha con el pilin</div>
+          <div class="pill">
+            <a href="#" id="shareLink">Compartir</a> · <a href="#" id="resetLink">Reiniciar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modalCard">
+      <div style="font-size:42px; line-height:1;">🎉💘🎉</div>
+      <h2>¡Siiii, Seily! 😭💖</h2>
+      <p id="finalMsg">
+        excelente: ya eres mi San Valentín.  
+        Ahora toca: manosearnos. 😘
+      </p>
+      <div class="actions">
+        <button class="yes" id="saveBtn">Guardar captura 📸</button>
+        <button class="ghost" id="copyBtn">Copiar mensajito 📝</button>
+        <button class="ghost" id="closeBtn">Cerrar</button>
+      </div>
+      <p style="margin-top:10px; font-size:12px; opacity:.85; color:#ffd6e0;">
+        (En iPhone: usa “Compartir” → “Guardar imagen”)
+      </p>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const btnRow = document.getElementById('btnRow');
+  const modal = document.getElementById('modal');
+  const closeBtn = document.getElementById('closeBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const saveBtn = document.getElementById('saveBtn');
+  const shareLink = document.getElementById('shareLink');
+  const resetLink = document.getElementById('resetLink');
+  const finalMsg = document.getElementById('finalMsg');
+
+  // Textos editables rápidos
+  const NOMBRE = "Cielo";
+  const TU_NOMBRE = "pos io"; // cámbialo si quieres
+  const MSG_COPIAR = `Cielo 💘\n¿Quieres ser mi San Valentín?\n\nSi dijiste que sí: ya valió, ahora amos por pisa 😘\n— ${TU_NOMBRE}`;
+
+  // Coloca nombre en título / header si quieres
+  document.title = `${NOMBRE} 💘`;
+
+  // "No" se mueve dentro del área de botones
+  function moveNoButton() {
+    const area = btnRow.getBoundingClientRect();
+    const btn = noBtn.getBoundingClientRect();
+
+    const pad = 6;
+    const maxX = area.width - btn.width - pad;
+    const maxY = area.height - btn.height - pad;
+
+    // Evitar que se salga
+    const x = pad + Math.random() * Math.max(0, maxX - pad);
+    const y = pad + Math.random() * Math.max(0, maxY - pad);
+
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+
+    // vibrita suave visual (sin vibración real)
+    noBtn.style.transform = `translateX(0) rotate(${(Math.random()*8-4).toFixed(2)}deg)`;
+  }
+
+  // Triggers para iPhone: hover no existe, usamos touch/mouse
+  let noHoverCount = 0;
+  const scare = () => {
+    noHoverCount++;
+    moveNoButton();
+
+    // Después de algunas veces, cambia el texto para más meme
+    if (noHoverCount === 4) noBtn.textContent = "No… (segura?) ";
+    if (noHoverCount === 7) noBtn.textContent = "No (di que si) ";
+    if (noHoverCount === 10) noBtn.textContent = "No (tas segura?) ";
+  };
+
+  noBtn.addEventListener('mouseenter', scare);
+  noBtn.addEventListener('pointerenter', scare);
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); scare(); }, {passive:false});
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); scare(); });
+
+  // YES
+  yesBtn.addEventListener('click', () => {
+    openModal();
+    startConfetti(2200);
+    pulseHearts(10);
+  });
+
+  function openModal() {
+    modal.classList.add('show');
+    finalMsg.textContent =
+      `Ok oficial, ${NOMBRE}: ya eres mi San Valentín. 💖 ` +
+      `Ahora toca: manosearnos. 😘`;
+  }
+  function closeModal() {
+    modal.classList.remove('show');
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // Copiar mensaje
+  copyBtn.addEventListener('click', async () => {
+    try{
+      await navigator.clipboard.writeText(MSG_COPIAR);
+      copyBtn.textContent = "¡Copiado! ✅";
+      setTimeout(()=> copyBtn.textContent="Copiar mensajito 📝", 1400);
+    }catch{
+      alert("No pude copiar automáticamente. Copia manual: \n\n" + MSG_COPIAR);
+    }
+  });
+
+  // "Guardar captura" (no puede capturar HTML sin librería; damos tip)
+  saveBtn.addEventListener('click', () => {
+    alert("Tip iPhone: presiona Botón lateral + Subir volumen para screenshot 📸");
+  });
+
+  // Share (Web Share API en iPhone Safari funciona a veces)
+  shareLink.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const url = location.href;
+    const data = { title: `${NOMBRE} 💘`, text: "Tengo una pregunta MUY seria… 😳👉👈", url };
+    if (navigator.share) {
+      try { await navigator.share(data); } catch {}
+    } else {
+      try{
+        await navigator.clipboard.writeText(url);
+        shareLink.textContent = "Link copiado ✅";
+        setTimeout(()=> shareLink.textContent="Compartir", 1200);
+      }catch{
+        prompt("Copia el link:", url);
+      }
+    }
+  });
+
+  // Reset
+  resetLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    noHoverCount = 0;
+    noBtn.textContent = "No 🙃";
+    noBtn.style.left = "52%";
+    noBtn.style.top = "18px";
+    noBtn.style.transform = "translateX(-50%)";
+    closeModal();
+  });
+
+  // Flotadores (corazones)
+  const floaters = document.getElementById('floaters');
+  const EMOJIS = ["💘","💖","💝","💗","💓","💕","😍","😘","🫶","🌹","🍫"];
+
+  function makeFloater() {
+    const s = document.createElement('div');
+    s.className = 'floater';
+    s.textContent = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+    const left = Math.random()*100;
+    const size = 16 + Math.random()*18;
+    const dur = 7 + Math.random()*10;
+    const delay = -Math.random()*dur; // para que ya haya en pantalla
+    s.style.left = left + '%';
+    s.style.fontSize = size + 'px';
+    s.style.animationDuration = dur + 's';
+    s.style.animationDelay = delay + 's';
+    floaters.appendChild(s);
+
+    // Limpieza ocasional
+    if (floaters.children.length > 26) {
+      floaters.removeChild(floaters.children[0]);
+    }
+  }
+  for (let i=0;i<18;i++) makeFloater();
+  setInterval(makeFloater, 850);
+
+  // Confetti (canvas)
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let W=0, H=0;
+  function resize(){
+    W = canvas.width = Math.floor(window.innerWidth * devicePixelRatio);
+    H = canvas.height = Math.floor(window.innerHeight * devicePixelRatio);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(1,0,0,1,0,0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  let pieces = [];
+  let animId = null;
+
+  function rand(min,max){return min + Math.random()*(max-min);}
+
+  function spawnConfetti(count=180) {
+    const colors = ["#ff4d6d","#ffb703","#7b2cbf","#4cc9f0","#80ed99","#ffd6e0","#ffffff"];
+    for (let i=0;i<count;i++){
+      pieces.push({
+        x: rand(0,W),
+        y: rand(-H*0.2, 0),
+        vx: rand(-1.5, 1.5),
+        vy: rand(2.8, 6.2),
+        r: rand(6, 14),
+        a: rand(0, Math.PI*2),
+        va: rand(-0.2, 0.2),
+        c: colors[(Math.random()*colors.length)|0],
+        life: rand(60, 120)
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    for (let i=pieces.length-1;i>=0;i--){
+      const p = pieces[i];
+      p.x += p.vx * devicePixelRatio;
+      p.y += p.vy * devicePixelRatio;
+      p.a += p.va;
+      p.life -= 1;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.a);
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life/90));
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*0.7);
+      ctx.restore();
+
+      if (p.y > H + 40 || p.life <= 0) pieces.splice(i,1);
+    }
+    animId = requestAnimationFrame(draw);
+  }
+
+  function startConfetti(ms=2000){
+    spawnConfetti(210);
+    if (!animId) draw();
+    setTimeout(() => {
+      // deja que se acaben las piezas solas
+      setTimeout(() => {
+        if (pieces.length === 0 && animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+          ctx.clearRect(0,0,W,H);
+        }
+      }, 1200);
+    }, ms);
+  }
+
+  // Pequeña lluvia de corazones en modal
+  function pulseHearts(times=8){
+    let t=0;
+    const id = setInterval(() => {
+      spawnConfetti(60);
+      t++;
+      if (t>=times) clearInterval(id);
+    }, 180);
+  }
+
+  // Coloca el "No" dentro del área al cargar
+  requestAnimationFrame(() => {
+    // Inicial: centrado relativo en btnRow
+    const area = btnRow.getBoundingClientRect();
+    noBtn.style.left = (area.width*0.62) + "px";
+    noBtn.style.top = "18px";
+  });
+
+})();
+</script>
+</body>
+</html>
